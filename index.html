@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUSY.exe - Harman Edition</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #080810;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 380px;
+    background: #11111f;
+    border: 1px solid #a855f7;
+    box-shadow: 0 0 25px #7928ca55;
+    border-radius: 20px;
+    padding: 28px 22px;
+    text-align: center;
+}
+
+.tag {
+    color: #c084fc;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+h1 { color: #d8b4fe; font-size: 27px; }
+
+.robot {
+    font-size: 75px;
+    margin: 25px 0;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% { transform: translateY(-10px); }
+}
+
+p {
+    color: #c4b5d9;
+    line-height: 1.7;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid #a855f7;
+    background: #231434;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover { background: #7025a9; }
+
+#message {
+    margin-top: 24px;
+    color: #d8b4fe;
+    line-height: 1.8;
+}
+
+.hidden { display: none; }
+
+.footer {
+    margin-top: 30px;
+    font-size: 10px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="tag">SECRET SYSTEM // H-001</div>
+
+    <h1>BUSY.exe</h1>
+
+    <div class="robot" id="robot">🤖</div>
+
+    <p id="intro">
+        Welcome, Harman! 👀
+        <br><br>
+        Your busy schedule has been detected.
+        <br>
+        Running a very important investigation...
+    </p>
+
+    <button id="startBtn" onclick="start()">
+        OPEN HARMAN'S FILE 🔓
+    </button>
+
+    <div id="questions" class="hidden">
+        <p>Harman, what is your current status?</p>
+
+        <button onclick="reply(1)">😴 Still busy</button>
+        <button onclick="reply(2)">📱 Ignoring notifications</button>
+        <button onclick="reply(3)">😂 Finally available</button>
+    </div>
+
+    <div id="message"></div>
+
+    <button id="surprise" class="hidden"
+        onclick="finish()">
+        UNLOCK YOUR SURPRISE 🎁
+    </button>
+
+    <div class="footer">
+        CREATED FOR HARMAN WITH SARCASM 💜
+    </div>
+
+</div>
+
+<script>
+
+function start() {
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("startBtn").classList.add("hidden");
+    document.getElementById("robot").textContent = "👀";
+    document.getElementById("questions").classList.remove("hidden");
+}
+
+function reply(choice) {
+    let answers = [
+        "Harman.exe is still busy. No surprise! 😂",
+        "Your notifications have officially filed a complaint!",
+        "BREAKING NEWS: Harman is finally available! 🚨"
+    ];
+
+    document.getElementById("questions").classList.add("hidden");
+    document.getElementById("message").textContent = answers[choice - 1];
+    document.getElementById("surprise").classList.remove("hidden");
+}
+
+function finish() {
+    document.getElementById("surprise").classList.add("hidden");
+    document.getElementById("robot").textContent = "🥳";
+
+    document.getElementById("message").textContent =
+        "SURPRISE, HARMAN! 😂 I made this little app just for you because you are officially the busiest person I know. No pressure to reply. Just wanted to make you smile. Have a wonderful day! 💜";
+}
+
+</script>
+
+</body>
+</html>
